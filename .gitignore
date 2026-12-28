@@ -1,0 +1,7 @@
+__pycache__/
+_site/
+demo/sahifa.html
+demo/*.tmp
+data/*_4h.csv
+sinov/
+trades.csv
