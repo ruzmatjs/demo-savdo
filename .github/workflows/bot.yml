@@ -1,12 +1,11 @@
 name: Demo bot
 
 # Shamlar 00, 04, 08, 12, 16, 20 UTC da yopiladi. GitHub jadvali kechikishi yoki
-# bitta ishga tushirishni o'tkazib yuborishi mumkin, shuning uchun har shamga ikki urinish bor.
+# ishga tushirishni o'tkazib yuborishi mumkin, shuning uchun har yarim soatda urinib ko'riladi.
 # Bot har safar demo boshidan qayta hisoblaydi, ortiqcha yoki o'tkazilgan urinish natijani buzmaydi.
 on:
   schedule:
-    - cron: "4 */4 * * *"
-    - cron: "34 */4 * * *"
+    - cron: "11,41 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
