@@ -1,6 +1,6 @@
 # Demo bot holati
 
-- Narxlar shu vaqtgacha: 2026-12-29 05:00
+- Narxlar shu vaqtgacha: 2026-12-29 17:00
 - Demo boshlangan: 2026-12-28 13:00
 - Virtual kapital: **1000.00 $** (+0.00%)
 - Naqd: 1000.00 $
@@ -9,5 +9,5 @@
 
 ## Coinlar
 
-- **BTCUSDT** 49024.35 $: savdo yo'q, 51100.24 $ dan tepada yopilsa oladi (+4.2%)
-- **ETHUSDT** 1574.69 $: savdo yo'q, 1625.73 $ dan tepada yopilsa oladi (+3.2%)
+- **BTCUSDT** 48287.06 $: savdo yo'q, 51100.24 $ dan tepada yopilsa oladi (+5.8%)
+- **ETHUSDT** 1548.71 $: savdo yo'q, 1625.73 $ dan tepada yopilsa oladi (+5.0%)
