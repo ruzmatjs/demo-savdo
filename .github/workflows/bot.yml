@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["*.py", ".github/workflows/bot.yml"]
+    paths: ["*.py", "tez/**", ".github/workflows/bot.yml"]
 
 concurrency:
   group: demo-bot
@@ -36,10 +36,15 @@ jobs:
             sleep 30
           done
           exit 1
+      - name: Tez demo (alohida hisob, xatosi asosiy demoni to'xtatmaydi)
+        continue-on-error: true
+        run: node tez/bot.js || (sleep 20; node tez/bot.js)
       - name: Sahifani tayyorlash
         run: |
-          mkdir -p _site
+          mkdir -p _site/tez
           cp demo/sahifa.html _site/index.html
+          cp tez/index.html tez/engine.js _site/tez/
+          if [ -f demo/tez.json ]; then cp demo/tez.json _site/tez/; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
