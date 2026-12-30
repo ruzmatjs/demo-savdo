@@ -130,7 +130,7 @@ def build(D):
 <div class="card"><h2>Natija odatdagidekmi?</h2><p class="mut">Tarixda 2 oylik natijalarning 90 foizi rangli oraliqqa tushgan. Oq belgi – demo natijasi.</p>{band}<p>2 oylik davrlarning 47 foizi zarar bilan tugagan.</p></div></section>
 <section class="kpis">{kpis}</section><div class="two">{"".join(coin(c) for c in D["coins"])}</div>
 <section class="card"><h2>Demo kapitali</h2>{capital(D)}</section><div class="two t2"><section class="card"><h2>Savdolar</h2>{trades}</section><section class="card"><h2>Oxirgi voqealar</h2><ul>{ev}</ul></section></div>{hist}
-<footer class="mut">Narxlar Binanceʼning ochiq maʼlumotidan. Bot sahifani har 4 soatda yangilaydi. Komissiya 0.1% va slippage 0.05% hisobga olingan.</footer>''')
+<footer class="mut">Narxlar Binanceʼning ochiq maʼlumotidan. Bot 4 soatlik shamlar bilan ishlaydi, sahifa kuniga bir necha marta yangilanadi. Komissiya 0.1% va slippage 0.05% hisobga olingan.</footer>''')
 
 CSS = """:root{color-scheme:dark;--bg:#0b0e13;--card:#141921;--ln:#252d39;--ink:#eef1f5;--ink2:#98a3b3;--s1:#338ced;--s2:#e76624;--up:#1fb866;--dn:#ef5a5b;--ent:#d28e05;--ext:#9887ef}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -163,7 +163,7 @@ document.querySelectorAll("svg[data-tip]").forEach(s=>{const d=JSON.parse(s.data
   h.setAttribute("x1",k[0]);h.setAttribute("x2",k[0]);h.setAttribute("y2",s.dataset.h);tip.textContent=k[1].join("\n");tip.hidden=false;tip.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-20))+scrollX+"px";tip.style.top=e.clientY+scrollY+18+"px"};
  s.onpointerleave=()=>{tip.hidden=true;h.setAttribute("x1",-9);h.setAttribute("x2",-9)}});
 const n=document.getElementById("next"),st=document.getElementById("st");
-function tick(){const l=+n.dataset.t-Date.now();if(l>0){const m=Math.ceil(l/6e4);n.textContent=(m>=60?Math.floor(m/60)+" soat ":"")+m%60+" daqiqadan keyin"}else if(l>-54e5)n.textContent="yangilanishi kutilmoqda";else{n.textContent="kechikyapti";if(st.dataset.halt==="0"){st.className="pill bad";st.textContent="Bot kechikyapti: oxirgi yangilanish oʻtib ketgan"}}}
+function tick(){const l=+n.dataset.t-Date.now();if(l>0){const m=Math.ceil(l/6e4);n.textContent=(m>=60?Math.floor(m/60)+" soat ":"")+m%60+" daqiqadan keyin"}else if(l>-432e5)n.textContent="yangilanishi kutilmoqda";else{n.textContent="kechikyapti";if(st.dataset.halt==="0"){st.className="pill bad";st.textContent="Bot kechikyapti: oxirgi yangilanish oʻtib ketgan"}}}
 tick();setInterval(tick,2e4);
 async function live(){for(const e of document.querySelectorAll("[data-live]"))try{const r=await fetch("https://data-api.binance.vision/api/v3/ticker/price?symbol="+e.dataset.live+"USDT"),p=+(await r.json()).price;if(!(p>0))continue;e.textContent=p.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" $";document.querySelector(`[data-note="${e.dataset.live}"]`).textContent="● jonli narx"}catch{}}
 live();setInterval(live,15e3);
