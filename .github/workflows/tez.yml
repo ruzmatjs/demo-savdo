@@ -1,0 +1,21 @@
+name: Tez demo sinovi
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tez/**", ".github/workflows/tez.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  sinov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test tez/test.js
+      - name: Oxirgi 60 kun narxlarida
+        run: node tez/bot.js sinov 60
+      - name: Yangi demo ochilishi va davom etishi (hech qayerga saqlanmaydi)
+        run: node tez/bot.js && node tez/bot.js && head -c 1500 demo/tez.json

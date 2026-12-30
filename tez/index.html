@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tez demo: har 5 daqiqada savdo</title>
+<style>:root{color-scheme:dark;--bg:#0b0e13;--card:#141921;--ln:#252d39;--ink:#eef1f5;--ink2:#98a3b3;--s1:#338ced;--up:#1fb866;--dn:#ef5a5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:auto;padding:20px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 8px}p{margin:4px 0}a{color:#7db7f5}.mut,small{color:var(--ink2)}small{font-size:13px}.up{color:var(--up)}.down{color:var(--dn)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;min-width:0}.main strong{display:block;font-size:42px;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;border-top:1px solid var(--ln);padding-top:12px}.sum span{display:block;color:var(--ink2);font-size:13px}.sum b{font-size:19px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}.row:first-child{border:0;padding-top:0}.row>:nth-child(2n){text-align:right}
+.dir{border:1px solid currentColor;border-radius:99px;padding:1px 9px;font-size:13px;margin-left:6px;white-space:nowrap}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink2);font-size:12px}#msg{border-color:var(--dn)}footer{font-size:13px}
+@media(min-width:640px){.sum{grid-template-columns:repeat(4,1fr)}}</style></head><body><main>
+<header><h1>Tez demo: har 5 daqiqada savdo</h1><p class="mut">Virtual pul, real narxlar. 5 ta coin, oʻsishga ham, tushishga ham. <a href="../">Asosiy demo</a></p></header>
+<div class="card" id="msg" role="status" hidden></div>
+<section class="card main"><span class="mut">Virtual kapital</span><strong id="eq">…</strong><b id="chg"></b><p>Keyingi savdo: <b id="next">…</b></p>
+<div class="sum"><div><span>Narxdan topgani</span><b id="gross"></b></div><div><span>Komissiya va sirpanish</span><b id="costs"></b></div><div><span>Yopilgan savdolar</span><b id="n"></b></div><div><span>Foydali savdolar</span><b id="wins"></b></div></div></section>
+<section class="card"><h2>Ochiq savdolar</h2><div id="open"></div></section>
+<section class="card"><h2>Kapital</h2><div id="curve"></div></section>
+<section class="card"><h2>Oxirgi yopilgan savdolar</h2><div id="done"></div></section>
+<footer class="mut"><p>Qoida: oxirgi 1 soatda eng kuchli 2 ta coin oʻsishga, eng kuchsiz 2 tasi tushishga olinadi, oʻrtadagisi oʻz yoʻnalishiga qarab. Har 5 daqiqada bitta savdo yopilib, oʻrniga yangisi ochiladi. Har savdo kapitalning 2 foizi.</p><p>Har savdodan jami taxminan 0,3% xarajat olinadi (olish va sotishda 0,1% komissiya va 0,05% sirpanish). Tushishga savdoning qarz foizi hisobga olinmagan. Narxlar Binanceʼning ochiq maʼlumotidan.</p></footer>
+</main><script type="module">
+import * as e from "./engine.js";
+const $ = id => document.getElementById(id), num = (v, n = 2) => Math.abs(v).toFixed(n).replace(/\B(?=(\d{3})+(?!\d))/g, (m, a, i, str) => str.indexOf(".") >= 0 && i > str.indexOf(".") ? "" : "\u00a0").replace(".", ",");
+const sg = v => { const z = Math.abs(v) < 0.005; return (z ? "" : v > 0 ? "+" : "−") + num(v) + " $"; }, cls = v => Math.abs(v) < 0.005 ? "" : v > 0 ? "up" : "down";
+const px = v => num(v, v >= 1000 ? 1 : v >= 10 ? 2 : 4), hm = t => new Date(t).toLocaleTimeString("ru", { hour: "2-digit", minute: "2-digit" });
+const dm = t => new Date(t).toLocaleString("ru", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const set = (id, text, c = "") => { $(id).textContent = text; $(id).className = c; };
+const dir = d => `<span class="dir ${d > 0 ? "up" : "down"}">${d > 0 ? "▲ oʻsishga" : "▼ tushishga"}</span>`;
+let s, live, busy = false;
+function draw() {
+  const p = live ?? e.last(s), eq = e.equity(s, p), d = eq - e.P.capital, g = s.gross + e.unreal(s, p);
+  $("eq").textContent = num(eq) + " $"; set("chg", `${sg(d)} (${d < 0 ? "−" : "+"}${num(d / e.P.capital * 100)}%), ${dm(s.start)} dan beri`, cls(d));
+  set("gross", sg(g), cls(g)); set("costs", sg(-s.costs), cls(-s.costs)); $("n").textContent = s.n; $("wins").textContent = s.n ? `${Math.round(100 * s.wins / s.n)}%` : "—";
+  $("open").innerHTML = [...s.pos].reverse().map(q => { const r = q.dir * q.qty * (p[q.sym] - q.px) - q.cost;
+    return `<div class="row"><span><b>${q.sym.slice(0, -4)}</b>${dir(q.dir)}</span><b class="${cls(r)}">${sg(r)}</b><small>${hm(q.t)} da ${px(q.px)} $</small><small>hozir ${px(p[q.sym])} $</small></div>`; }).join("");
+  $("done").innerHTML = s.trades.slice(0, 20).map(x => { const r = x.gross - x.cost;
+    return `<div class="row"><span><b>${x.sym.slice(0, -4)}</b>${dir(x.dir)}</span><b class="${cls(r)}">${sg(r)}</b><small>${hm(x.t0)}–${hm(x.t1)}</small><small>narxdan ${sg(x.gross)}, xarajat ${num(x.cost)} $</small></div>`; }).join("") || '<p class="mut">Birinchi savdo 5 daqiqa ichida yopiladi.</p>';
+  curve(eq);
+}
+function curve(eq) {
+  const c = [...s.curve, [Math.max(Date.now(), s.t), eq]], v = c.map(x => x[1]), W = Math.max(280, $("curve").clientWidth), H = 220, R = 70;
+  const mid = (Math.max(...v) + Math.min(...v)) / 2, half = Math.max((Math.max(...v) - Math.min(...v)) / 2 * 1.15, 1), lo = mid - half, hi = mid + half;
+  const x = t => 4 + (t - c[0][0]) / Math.max(1, c.at(-1)[0] - c[0][0]) * (W - R - 8), y = z => 10 + (hi - z) / (hi - lo) * (H - 40);
+  const grid = [0.1, 0.5, 0.9].map(f => { const z = lo + (hi - lo) * f, Y = y(z).toFixed(1); return `<line x1="0" x2="${W - R}" y1="${Y}" y2="${Y}" stroke="var(--ln)"/><text x="${W - R + 6}" y="${+Y + 4}">${num(z, 1)}</text>`; }).join("");
+  $("curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kapital: ${num(eq)} $">${grid}<path fill="none" stroke="var(--s1)" stroke-width="2" d="M${c.map(z => x(z[0]).toFixed(1) + "," + y(z[1]).toFixed(1)).join("L")}"/><text x="4" y="${H - 6}">${dm(c[0][0])}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">hozir</text></svg>`;
+}
+function clock() {
+  if (!s) return;
+  const l = Math.ceil((s.t + e.BAR - Date.now()) / 1000);
+  $("next").textContent = l > 0 ? `${Math.floor(l / 60)}:${String(l % 60).padStart(2, "0")} dan keyin` : "hisoblanmoqda…";
+}
+async function tick() {
+  if (busy) return; busy = true;
+  try {
+    s ??= await fetch("tez.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("holat fayli " + r.status); return r.json(); });
+    if (Date.now() > s.t + e.BAR + 1500) await e.catchUp(s);
+    live = await e.prices(); $("msg").hidden = true;
+  } catch (x) { console.error(x); live = undefined; $("msg").textContent = s ? `Jonli narx olinmadi, ${dm(s.t)} dagi holat koʻrinyapti. Oʻzi qayta urinadi.` : "Demo holati yuklanmadi. Oʻzi qayta urinadi."; $("msg").hidden = false; }
+  if (s) draw();
+  busy = false;
+}
+tick(); setInterval(tick, 10000); setInterval(clock, 1000);
+</script></body></html>
