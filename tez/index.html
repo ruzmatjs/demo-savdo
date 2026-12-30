@@ -1,61 +1,61 @@
-<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tez demo: har 5 daqiqada savdo</title>
-<style>:root{color-scheme:dark;--bg:#0b0e13;--card:#141921;--ln:#252d39;--ink:#eef1f5;--ink2:#98a3b3;--s1:#338ced;--up:#1fb866;--dn:#ef5a5b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:auto;padding:20px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 8px}p{margin:4px 0}a{color:#7db7f5}.mut,small{color:var(--ink2)}small{font-size:13px}.up{color:var(--up)}.down{color:var(--dn)}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;min-width:0}.main strong{display:block;font-size:42px;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums}
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;border-top:1px solid var(--ln);padding-top:12px}.sum span{display:block;color:var(--ink2);font-size:13px}.sum b{font-size:19px;font-variant-numeric:tabular-nums}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}.row:first-child{border:0;padding-top:0}.row>:nth-child(2n){text-align:right}
-.dir{border:1px solid currentColor;border-radius:99px;padding:1px 9px;font-size:13px;margin-left:6px;white-space:nowrap}
-svg{display:block;width:100%;height:auto}svg text{fill:var(--ink2);font-size:12px}#msg{border-color:var(--dn)}footer{font-size:13px}
-@media(min-width:640px){.sum{grid-template-columns:repeat(4,1fr)}}</style></head><body><main>
-<header><h1>Tez demo: har 5 daqiqada savdo</h1><p class="mut">Virtual pul, real narxlar. 5 ta coin, oʻsishga ham, tushishga ham. <a href="../">Asosiy demo</a></p></header>
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1130"><title>Tez demo: har 5 daqiqada savdo</title><link rel="stylesheet" href="uslub.css"></head><body><main>
+<header><div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#f0b541" d="M15 1 19.1 5.1H24.9V10.9L29 15 24.9 19.1V24.9H19.1L15 29 10.9 24.9H5.1V19.1L1 15 5.1 10.9V5.1H10.9Z"/><path fill="none" stroke="#0a1130" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 18.5 13 14 16.5 17 21 11.5"/></svg><h1>Demo savdo</h1></div><nav aria-label="Sahifalar"><a href="../">Asosiy demo</a><a href="./" aria-current="page">Tez demo</a></nav><span class="pill" id="st">Ishlayapti</span></header>
 <div class="card" id="msg" role="status" hidden></div>
-<section class="card main"><span class="mut">Virtual kapital</span><strong id="eq">…</strong><b id="chg"></b><p>Keyingi savdo: <b id="next">…</b></p>
-<div class="sum"><div><span>Narxdan topgani</span><b id="gross"></b></div><div><span>Komissiya va sirpanish</span><b id="costs"></b></div><div><span>Yopilgan savdolar</span><b id="n"></b></div><div><span>Foydali savdolar</span><b id="wins"></b></div></div></section>
-<section class="card"><h2>Ochiq savdolar</h2><div id="open"></div></section>
-<section class="card"><h2>Kapital</h2><div id="curve"></div></section>
-<section class="card"><h2>Oxirgi yopilgan savdolar</h2><div id="done"></div></section>
-<footer class="mut"><p>Qoida: oxirgi 1 soatda eng kuchli 2 ta coin oʻsishga, eng kuchsiz 2 tasi tushishga olinadi, oʻrtadagisi oʻz yoʻnalishiga qarab. Har 5 daqiqada bitta savdo yopilib, oʻrniga yangisi ochiladi. Har savdo kapitalning 2 foizi.</p><p>Har savdodan jami taxminan 0,3% xarajat olinadi (olish va sotishda 0,1% komissiya va 0,05% sirpanish). Tushishga savdoning qarz foizi hisobga olinmagan. Narxlar Binanceʼning ochiq maʼlumotidan.</p></footer>
-</main><script type="module">
+<section class="hero"><div><span class="mut">Virtual hisob, boshida 1&nbsp;000&nbsp;$ edi</span><strong class="eq" id="eq">…</strong><span class="chg" id="chg">&nbsp;</span><p class="say">Bot har 5 daqiqada bitta savdoni yopib, oʻrniga yangisini ochadi.</p></div>
+<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="t" d="M100.0,8.0L126.9,34.9L165.1,34.9L165.1,73.1L192.0,100.0L165.1,126.9L165.1,165.1L126.9,165.1L100.0,192.0L73.1,165.1L34.9,165.1L34.9,126.9L8.0,100.0L34.9,73.1L34.9,34.9L73.1,34.9z"/><path class="p" id="arc" d="M100.0,8.0L126.9,34.9L165.1,34.9L165.1,73.1L192.0,100.0L165.1,126.9L165.1,165.1L126.9,165.1L100.0,192.0L73.1,165.1L34.9,165.1L34.9,126.9L8.0,100.0L34.9,73.1L34.9,34.9L73.1,34.9z" pathLength="100" stroke-dasharray="1.0 100"/></svg><b id="next">…</b><span id="nextw">keyingi savdo</span></div></section>
+<section class="card"><h2>Hozir ochiq 5 ta savdo</h2><p class="lead">“Oʻsadi” deb ochilgan savdo narx koʻtarilsa, “Tushadi” deb ochilgani narx pasaysa foyda beradi.</p><div class="coins" id="open"></div></section>
+<div class="two"><section class="card"><h2>Pul qayerga ketyapti</h2><p class="lead" id="why"></p><div class="bal" id="bal"></div>
+<div class="facts"><div><span>Yopilgan savdolar</span><b id="n"></b></div><div><span>Foydali savdolar</span><b id="wins"></b></div></div>
+<p class="lead" style="margin-top:18px">Bu usul demodan oldingi 60 kun narxlarida sinalganda 1&nbsp;000&nbsp;$ dan 357&nbsp;$ qolgan, deyarli hamma zarar komissiya va sirpanishdan. Haqiqiy pulda ishlatmang.</p></section>
+<section class="card"><h2>Hisob qanday oʻzgardi</h2><div id="curve" class="plot" style="margin-top:16px"></div></section></div>
+<section class="card"><h2>Oxirgi yopilgan savdolar</h2><div class="rows" id="done"></div></section>
+<footer><p>Qoida: oxirgi 1 soatda eng kuchli 2 ta coin oʻsishga, eng kuchsiz 2 tasi tushishga ochiladi, oʻrtadagisi oʻz yoʻnalishiga qarab. Har savdo hisobning 2 foizi.</p><p>Har savdodan jami taxminan 0,3% xarajat olinadi (olish va sotishda 0,1% komissiya va 0,05% sirpanish). Tushishga savdoning qarz foizi hisobga olinmagan. Narxlar Binanceʼning ochiq maʼlumotidan.</p></footer>
+</main><div id="tip" hidden></div><script src="tip.js"></script><script type="module">
 import * as e from "./engine.js";
 const $ = id => document.getElementById(id), num = (v, n = 2) => Math.abs(v).toFixed(n).replace(/\B(?=(\d{3})+(?!\d))/g, (m, a, i, str) => str.indexOf(".") >= 0 && i > str.indexOf(".") ? "" : "\u00a0").replace(".", ",");
 const sg = v => { const z = Math.abs(v) < 0.005; return (z ? "" : v > 0 ? "+" : "−") + num(v) + " $"; }, cls = v => Math.abs(v) < 0.005 ? "" : v > 0 ? "up" : "down";
 const px = v => num(v, v >= 1000 ? 1 : v >= 10 ? 2 : 4), hm = t => new Date(t).toLocaleTimeString("ru", { hour: "2-digit", minute: "2-digit" });
 const dm = t => new Date(t).toLocaleString("ru", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const set = (id, text, c = "") => { $(id).textContent = text; $(id).className = c; };
-const dir = d => `<span class="dir ${d > 0 ? "up" : "down"}">${d > 0 ? "▲ oʻsishga" : "▼ tushishga"}</span>`;
+const dir = d => `<span class="dir">${d > 0 ? "▲ Oʻsadi" : "▼ Tushadi"}</span>`;
+const put = (id, html) => { if ($(id).innerHTML !== html) $(id).innerHTML = html; };
 let s, live, busy = false;
 function draw() {
   const p = live ?? e.last(s), eq = e.equity(s, p), d = eq - e.P.capital, g = s.gross + e.unreal(s, p);
-  $("eq").textContent = num(eq) + " $"; set("chg", `${sg(d)} (${d < 0 ? "−" : "+"}${num(d / e.P.capital * 100)}%), ${dm(s.start)} dan beri`, cls(d));
-  set("gross", sg(g), cls(g)); set("costs", sg(-s.costs), cls(-s.costs)); $("n").textContent = s.n; $("wins").textContent = s.n ? `${Math.round(100 * s.wins / s.n)}%` : "—";
-  $("open").innerHTML = [...s.pos].reverse().map(q => { const r = q.dir * q.qty * (p[q.sym] - q.px) - q.cost;
-    return `<div class="row"><span><b>${q.sym.slice(0, -4)}</b>${dir(q.dir)}</span><b class="${cls(r)}">${sg(r)}</b><small>${hm(q.t)} da ${px(q.px)} $</small><small>hozir ${px(p[q.sym])} $</small></div>`; }).join("");
-  $("done").innerHTML = s.trades.slice(0, 20).map(x => { const r = x.gross - x.cost;
-    return `<div class="row"><span><b>${x.sym.slice(0, -4)}</b>${dir(x.dir)}</span><b class="${cls(r)}">${sg(r)}</b><small>${hm(x.t0)}–${hm(x.t1)}</small><small>narxdan ${sg(x.gross)}, xarajat ${num(x.cost)} $</small></div>`; }).join("") || '<p class="mut">Birinchi savdo 5 daqiqa ichida yopiladi.</p>';
-  curve(eq);
+  $("eq").textContent = num(eq) + "\u00a0$"; set("chg", `${sg(d)} (${Math.abs(d) < 0.005 ? "" : d < 0 ? "−" : "+"}${num(d / e.P.capital * 100)}%)`, "chg " + cls(d));
+  $("n").textContent = s.n; $("wins").textContent = s.n ? `${s.wins} ta (${Math.round(100 * s.wins / s.n)}%)` : "hali yoʻq";
+  $("why").textContent = Math.abs(g) < 0.005 ? `Narxdan hali foyda ham, zarar ham yoʻq, xarajatga ${num(s.costs)} $ ketdi.` : g < 0 ? `Narxdan ${num(g)} $ yoʻqotildi, xarajatga yana ${num(s.costs)} $ ketdi.` : `Narxdan ${num(g)} $ topildi, xarajatga ${num(s.costs)} $ ketdi.`;
+  const m = Math.max(Math.abs(g), s.costs, 0.01), bar = v => `<div class="b"><u class="${v < 0 ? "neg" : ""}" style="width:${(Math.abs(v) / m * 49).toFixed(1)}%;${v < 0 ? "right" : "left"}:50%"></u></div>`;
+  put("bal", `<div><span>Narxdan</span>${bar(g)}<b class="${cls(g)}">${sg(g)}</b></div><div><span>Xarajat</span>${bar(-s.costs)}<b class="${cls(-s.costs)}">${sg(-s.costs)}</b></div>`);
+  const wait = q => (e.SYMS.indexOf(q.sym) - (s.t / e.BAR + 1) % e.SYMS.length + e.SYMS.length) % e.SYMS.length;       // nechta savdodan keyin navbati keladi
+  put("open", [...s.pos].sort((a, b) => wait(a) - wait(b)).map(q => { const r = q.dir * q.qty * (p[q.sym] - q.px) - q.cost, w = wait(q);
+    return `<div class="coin ${w ? "" : "nx"}"><h3>${q.sym.slice(0, -4)}${dir(q.dir)}</h3><div class="r ${cls(r)}">${sg(r)}</div><small>ochildi ${px(q.px)}\u00a0$</small><small>hozir ${px(p[q.sym])}\u00a0$</small><em>${hm(s.t + e.BAR * (w + 1))} da yopiladi</em></div>`; }).join(""));
+  put("done", s.trades.slice(0, 10).map(x => { const r = x.gross - x.cost;
+    return `<div class="row"><span><b>${x.sym.slice(0, -4)}</b>${dir(x.dir)}</span><b class="${cls(r)}">${sg(r)}</b><small>${hm(x.t0)} – ${hm(x.t1)}</small><small>narxdan ${sg(x.gross)}, xarajat ${num(x.cost)}\u00a0$</small></div>`; }).join("") || '<p class="lead">Birinchi savdo 5 daqiqa ichida yopiladi.</p>');
+  if ($("tip").hidden) curve(eq);
 }
 function curve(eq) {
-  const c = [...s.curve, [Math.max(Date.now(), s.t), eq]], v = c.map(x => x[1]), W = Math.max(280, $("curve").clientWidth), H = 220, R = 70;
+  const c = [...s.curve, [Math.max(Date.now(), s.t), eq]], v = c.map(x => x[1]), W = Math.max(280, $("curve").clientWidth), H = 280, R = 66;
   const mid = (Math.max(...v) + Math.min(...v)) / 2, half = Math.max((Math.max(...v) - Math.min(...v)) / 2 * 1.15, 1), lo = mid - half, hi = mid + half;
-  const x = t => 4 + (t - c[0][0]) / Math.max(1, c.at(-1)[0] - c[0][0]) * (W - R - 8), y = z => 10 + (hi - z) / (hi - lo) * (H - 40);
-  const grid = [0.1, 0.5, 0.9].map(f => { const z = lo + (hi - lo) * f, Y = y(z).toFixed(1); return `<line x1="0" x2="${W - R}" y1="${Y}" y2="${Y}" stroke="var(--ln)"/><text x="${W - R + 6}" y="${+Y + 4}">${num(z, 1)}</text>`; }).join("");
-  $("curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kapital: ${num(eq)} $">${grid}<path fill="none" stroke="var(--s1)" stroke-width="2" d="M${c.map(z => x(z[0]).toFixed(1) + "," + y(z[1]).toFixed(1)).join("L")}"/><text x="4" y="${H - 6}">${dm(c[0][0])}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">hozir</text></svg>`;
+  const x = t => 4 + (t - c[0][0]) / Math.max(1, c.at(-1)[0] - c[0][0]) * (W - R - 12), y = z => 10 + (hi - z) / (hi - lo) * (H - 40), f = z => z.toFixed(1);
+  const grid = [0.1, 0.5, 0.9].map(k => { const z = lo + (hi - lo) * k, Y = f(y(z)); return `<line class="g" x1="0" x2="${W - R}" y1="${Y}" y2="${Y}"/><text x="${W - R + 8}" y="${+Y + 4}">${num(z, 1)}</text>`; }).join("");
+  const line = c.map(z => f(x(z[0])) + "," + f(y(z[1]))).join("L"), end = c.at(-1), tip = JSON.stringify(c.map(z => [+f(x(z[0])), [dm(z[0]), "Hisob " + num(z[1]) + " $"]])).replace(/"/g, "&quot;");
+  $("curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hisob: ${num(eq)} $" data-h="${H - 30}" data-tip="${tip}">${grid}<path class="area" d="M4,${H - 30}L${line}L${f(x(end[0]))},${H - 30}z"/><path class="s1" d="M${line}"/><circle class="d1" cx="${f(x(end[0]))}" cy="${f(y(eq))}" r="5"/><text x="4" y="${H - 6}">${dm(c[0][0])}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">hozir</text><line class="hair" y1="0" y2="0" x1="-9" x2="-9"/></svg>`;
 }
 function clock() {
   if (!s) return;
   const l = Math.ceil((s.t + e.BAR - Date.now()) / 1000);
-  $("next").textContent = l > 0 ? `${Math.floor(l / 60)}:${String(l % 60).padStart(2, "0")} dan keyin` : "hisoblanmoqda…";
+  $("next").textContent = l > 0 ? `${Math.floor(l / 60)}:${String(l % 60).padStart(2, "0")}` : "…"; $("nextw").textContent = l > 0 ? "keyingi savdoga" : "hisoblanmoqda";
+  $("arc").setAttribute("stroke-dasharray", `${Math.min(100, Math.max(0.01, 100 - l / 3)).toFixed(1)} 100`);
 }
 async function tick() {
   if (busy) return; busy = true;
   try {
     s ??= await fetch("tez.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("holat fayli " + r.status); return r.json(); });
     if (Date.now() > s.t + e.BAR + 1500) await e.catchUp(s);
-    live = await e.prices(); $("msg").hidden = true;
-  } catch (x) { console.error(x); live = undefined; $("msg").textContent = s ? `Jonli narx olinmadi, ${dm(s.t)} dagi holat koʻrinyapti. Oʻzi qayta urinadi.` : "Demo holati yuklanmadi. Oʻzi qayta urinadi."; $("msg").hidden = false; }
-  if (s) draw();
+    live = await e.prices(); $("msg").hidden = true; set("st", "Ishlayapti", "pill");
+  } catch (x) { console.error(x); live = undefined; $("msg").textContent = s ? `Jonli narx olinmadi, ${dm(s.t)} dagi holat koʻrinyapti. Oʻzi qayta urinadi.` : "Demo holati yuklanmadi. Oʻzi qayta urinadi."; $("msg").hidden = false; set("st", "Aloqa yoʻq", "pill bad"); }
+  if (s) { draw(); clock(); }
   busy = false;
 }
 tick(); setInterval(tick, 10000); setInterval(clock, 1000);
