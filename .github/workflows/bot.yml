@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p _site/tez
           cp demo/sahifa.html _site/index.html
-          cp tez/index.html tez/engine.js _site/tez/
+          cp tez/index.html tez/engine.js tez/uslub.css tez/tip.js tez/onest.woff2 _site/tez/
           if [ -f demo/tez.json ]; then cp demo/tez.json _site/tez/; fi
       - uses: actions/upload-pages-artifact@v5
         with:
