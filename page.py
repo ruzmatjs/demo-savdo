@@ -104,12 +104,13 @@ def star(f, R=92):
     d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in P) + "z"
     return f'<svg viewBox="0 0 200 200" aria-hidden="true"><path class="t" d="{d}"/><path class="p" d="{d}" pathLength="100" stroke-dasharray="{max(.01, min(1, f))*100:.1f} 100"/></svg>'
 
-def coin(c):
+def coin(c, halted):
     q = c["pos"]; B = c["bars"]; ch = lambda n: c["price"] / B[-1 - n][4] - 1; n = c["name"]
     lo, hi = max(c["exit"], q["stop"]) if q else c["exit"], c["level"]; f = min(1, max(0, (c["price"] - lo) / (hi - lo)))
     if q: need = f'<div class="need sell"><b data-need="{n}">{pct(max(0, c["price"]/lo-1)).lstrip("+")}</b>tushsa, sotadi</div>'
     else: need = f'<div class="need"><b data-need="{n}">{pct(max(0, hi/c["price"]-1)).lstrip("+")}</b>oshsa, sotib oladi</div>'
     if c["order"]: need = f'<div class="need {"sell" if c["order"] == "exit" else ""}"><b>{"Sotadi" if c["order"] == "exit" else "Oladi"}</b>keyingi tekshiruvda</div>'
+    elif halted: need = '<div class="need sell"><b>Toʻxtagan</b>yangi savdo ochmaydi</div>'
     F = [("24 soatda", pct(ch(6)), pcls(ch(6))), ("7 kunda", pct(ch(42)), pcls(ch(42))), ("30 kunda", pct(ch(180)), pcls(ch(180)))]
     own = ""
     if q:
@@ -148,7 +149,7 @@ def build(D):
     for c in C: pk = max(pk, c[1]); dd = max(dd, 1 - c[1] / pk)
     el = max(0, D["end"] - D["start"]) / DAY; dayn = min(int(el) + 1, DAYS) if D["end"] >= D["start"] + BAR else 0
     st = ("bad", "Toʻxtagan") if D["halted"] else ("ok", "Ishlayapti")
-    at = [[c["name"] for c in D["coins"] if k == (2 if c["order"] == "exit" else 1 if c["pos"] or c["order"] else 0)] for k in range(3)]
+    at = [[c["name"] for c in D["coins"] if (c["pos"] or not D["halted"]) and k == (2 if c["order"] == "exit" else 1 if c["pos"] or c["order"] else 0)] for k in range(3)]
     steps = "".join(f'<li class="{"on" if a else ""}"><h3>{t}</h3>{x}' + (f'<div class="chips">{"".join(f"<b>{n} hozir shu yerda</b>" for n in a)}</div>' if a else "") + "</li>" for a, (t, x) in zip(at, [
         ("1. Kutadi", "Narx oxirgi 20 kunning eng yuqori nuqtasidan oshishini kutadi."), ("2. Oladi va ushlab turadi", "Narx oʻsib borsa, hech narsa qilmaydi."), ("3. Sotadi", "Narx 10 kunlik eng past nuqtadan yoki stopdan tushsa, sotadi.")]))
     lo, hi = -.10, .32; pos = lambda v: (min(hi, max(lo, v)) - lo) / (hi - lo) * 100
@@ -167,7 +168,7 @@ def build(D):
 <section class="hero"><div><span class="mut">Virtual hisob</span><strong class="eq">{usd(D["eq"])}</strong>{chgt}<p class="say" id="say">{say(D, ops)}</p></div>
 <div class="ring">{star(dayn / DAYS)}<b>{dayn}-kun</b><span>{DAYS} kunlik sinovdan<br>{dt(D["start"] + DAYS*DAY, "%d.%m.%Y")} gacha</span></div></section>
 <section class="card"><h2>Bot qanday ishlaydi</h2><p class="lead">Pul virtual, narxlar haqiqiy. Keyingi tekshiruv: <b id="next" data-t="{D["end"] + BAR + 60000}">{dt(D["end"] + BAR + 60000)}</b></p><ol class="steps">{steps}</ol></section>
-<div class="two">{"".join(coin(c) for c in D["coins"])}</div>
+<div class="two">{"".join(coin(c, D["halted"]) for c in D["coins"])}</div>
 <section class="card"><h2>Hisob qanday oʻzgardi</h2><p class="lead">Bot natijasi va shunchaki BTC bilan ETH olib qoʻyilgandagi natija.</p>{capital(D)}
 <div class="facts f4"><div><span>Naqd pul</span><b>{usd(D["cash"])}</b></div><div><span>Savdodagi pul</span><b>{usd(D["eq"]-D["cash"])}</b></div><div><span>Eng katta pasayish</span><b>{pct(-dd)}</b></div><div><span>Toʻxtash chegarasigacha</span><b>{usd(max(0, D["eq"] - lim))}</b></div></div></section>
 <div class="two"><section class="card"><h2>Savdolar</h2>{trades}</section><section class="card"><h2>Oxirgi voqealar</h2><ul class="ev">{ev}</ul></section></div>
