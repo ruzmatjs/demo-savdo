@@ -2,3 +2,5 @@
 2026-12-31 09:00  ETHUSDT  SIGNAL: olish, 1645.05 $ 20 kunlik cho'qqidan oshdi
 2026-12-31 09:00  BTCUSDT  OLINDI 51153.67 $ | summa 189.58 $ | stop 48455.35 $ | sabab: 20 kunlik cho'qqi yangilandi
 2026-12-31 09:00  ETHUSDT  OLINDI 1645.88 $ | summa 165.37 $ | stop 1546.38 $ | sabab: 20 kunlik cho'qqi yangilandi
+2027-01-02 01:00  BTCUSDT  SOTILDI 48431.12 $ | sabab: stop | natija -10.45 $
+2027-01-02 01:00  ETHUSDT  SOTILDI 1545.61 $ | sabab: stop | natija -10.39 $
